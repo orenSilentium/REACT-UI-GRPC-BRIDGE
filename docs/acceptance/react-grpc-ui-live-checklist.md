@@ -44,9 +44,11 @@ pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhos
 - exercises `ChangeTask`
 - exercises `ToggleConsole`
 - reads `/api/stream/heartbeat` until a real heartbeat payload arrives
-- records optional reachability checks for `/connection`, `/system-order`, and `/telemetry` when a browser host already exists
+- records route reachability checks for `/connection`, `/system-order`, and `/telemetry`
 
 The script exits non-zero on any required live-proof failure.
+
+> **Note (gap-closure run 20260312-212307):** The UI host gap is closed — `verify-ui-host.ps1` proves all three routes return HTTP 200 from the repo-local Vite dev server. The live gRPC proof remains blocked until a real `SubProccessInterface` server is reachable at the target host and port.
 
 ## Manual operator-surface confirmation
 

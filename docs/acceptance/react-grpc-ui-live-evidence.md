@@ -1,12 +1,91 @@
 # React gRPC UI live proof evidence
 
-## Session status (Copilot-S11, 2026-03-12)
+## Session status (Copilot-S01, 2026-03-12, gap-closure run)
 
-Environment-blocked on full live gRPC proof. All static and parser-layer gates pass. Live gRPC connection requires an external `SubProccessInterface` server that is not present in this workspace.
+**UI host gap: CLOSED** (bead react-ui-gap-001+002). `verify-ui-host.ps1` now starts the repo-local Vite dev server and proves all three operator routes return HTTP 200.
+
+**Live gRPC proof: ENVIRONMENT-BLOCKED.** Port `localhost:7179` is not reachable. The acceptance harness was run with fresh evidence: parser verified, API launched, gRPC connect failed with `502 grpc_connect_failed`. Bead 3 must remain open until a real `SubProccessInterface` gRPC server is available.
 
 ---
 
-## Session evidence — Copilot-S11 (bead react-ui-real-011, second execution)
+## Session evidence — Copilot-S01 (bead react-ui-gap-003, gap-closure run, 2026-03-12)
+
+### UI host smoke proof (beads 1+2 closure gate)
+
+Command:
+
+```powershell
+pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UiPort 5173
+```
+
+Result: **PASSED** — all three operator routes served by the repo-local Vite dev server:
+
+| Route | Status |
+|---|---|
+| `/connection` | HTTP 200 ✅ |
+| `/system-order` | HTTP 200 ✅ |
+| `/telemetry` | HTTP 200 ✅ |
+
+### Live target probe
+
+```
+Port 7179 NOT REACHABLE (timeout)
+```
+
+No real `SubProccessInterface` gRPC server is listening at `localhost:7179`.
+
+### Acceptance script execution
+
+Command:
+
+```powershell
+pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhost -GrpcPort 7179 -SystemOrderPath Info\SystemOrder.cs
+```
+
+Summary JSON emitted before failure:
+
+```json
+{
+  "gatewayAddress": "http://localhost:7179",
+  "apiBaseUrl": "http://localhost:5067",
+  "uiBaseUrl": "http://localhost:5173",
+  "systemOrderPath": "Info/SystemOrder.cs",
+  "grpcPortReachable": false,
+  "apiStartedByScript": true,
+  "parserJsonVerified": true,
+  "gatewayConnected": false,
+  "initOrderAccepted": false,
+  "changeTaskAccepted": false,
+  "toggleConsoleAccepted": false,
+  "heartbeatReceived": false
+}
+```
+
+Error:
+
+```
+Request 'POST http://localhost:5067/api/connection/connect' returned unexpected status 502.
+{"code":"grpc_connect_failed","message":"Failed to establish gateway connection.",
+ "detail":"gRPC command 'GetConnectedClients' failed with status 'Unavailable': Error connecting to subchannel."}
+```
+
+### Gate table
+
+| Gate | Result | Notes |
+|---|---|---|
+| UI host smoke proof (`verify-ui-host.ps1`) | ✅ PASS | All 3 routes HTTP 200 (beads 1+2 closed) |
+| `grpcPortReachable` | ❌ BLOCKED | No listener at `localhost:7179` |
+| `apiStartedByScript` | ✅ PASS | GrpcBridge.Api started at `http://localhost:5067` |
+| `parserJsonVerified` | ✅ PASS | `nEnums.SystemOrderGeneric` / `SystemOrder` confirmed |
+| `gatewayConnected` | ❌ BLOCKED | 502 `grpc_connect_failed` |
+| `initOrderAccepted` | ❌ BLOCKED | requires connected session |
+| `changeTaskAccepted` | ❌ BLOCKED | requires connected session |
+| `toggleConsoleAccepted` | ❌ BLOCKED | requires connected session |
+| `heartbeatReceived` | ❌ BLOCKED | requires live gRPC server |
+
+---
+
+
 
 ### Build gate
 
