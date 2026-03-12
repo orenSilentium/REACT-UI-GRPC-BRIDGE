@@ -24,4 +24,8 @@
   <ItemGroup>
     <Protobuf Include="..\..\Info\greeter.proto" GrpcServices="Client" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SystemOrder.SourceModel\SystemOrder.SourceModel.csproj" />
+  </ItemGroup>
 </Project>

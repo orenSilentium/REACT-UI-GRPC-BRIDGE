@@ -1,11 +1,27 @@
 using GrpcBridge.Api.Endpoints;
 using GrpcBridge.Api.Services;
+using SystemOrder.SourceModel;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<GatewayRuntimeOptions>(builder.Configuration.GetSection("Gateway"));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSingleton<HeartbeatStreamService>();
+builder.Services.AddSingleton<SystemOrderSourceParser>();
+builder.Services.AddSingleton<IGatewaySession>(serviceProvider =>
+{
+    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+    var host = configuration["Gateway:Host"] ?? "localhost";
+    var port = int.TryParse(configuration["Gateway:Port"], out var parsedPort) ? parsedPort : 7179;
+    var useTls = bool.TryParse(configuration["Gateway:UseTls"], out var parsedTls) && parsedTls;
+
+    return new SubProcessSession(new SubProcessSessionOptions
+    {
+        Host = host,
+        Port = port,
+        UseTls = useTls
+    });
+});
 
 var app = builder.Build();
 
@@ -35,6 +51,8 @@ app.MapGet("/runtime", (IConfiguration configuration) =>
     });
 });
 
+app.MapSystemOrderEndpoints();
+app.MapCommandEndpoints();
 app.MapStreamEndpoints();
 
 app.Run();

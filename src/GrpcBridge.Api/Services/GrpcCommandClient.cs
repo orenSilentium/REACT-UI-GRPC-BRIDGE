@@ -17,6 +17,7 @@ public sealed class GrpcCommandException : Exception
 
 public sealed class GrpcCommandClient
 {
+    public const string InitOrderCommandName = "InitOrder";
     public const string ChangeTaskCommandName = "ChangeTask";
     public const string ReconnectCommandName = "Reconnect";
     public const string RestartCommandName = "Restart";
@@ -29,6 +30,23 @@ public sealed class GrpcCommandClient
     public GrpcCommandClient(SubProccessInterface.SubProccessInterfaceClient client)
     {
         _client = client ?? throw new ArgumentNullException(nameof(client));
+    }
+
+    public Task<Empty> InitOrderAsync(string systemOrderJson, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(systemOrderJson))
+        {
+            throw new ArgumentException("SystemOrder JSON payload is required.", nameof(systemOrderJson));
+        }
+
+        var request = new InitOrderMsg
+        {
+            SystemOrderJson = systemOrderJson
+        };
+
+        return ExecuteUnaryAsync(
+            InitOrderCommandName,
+            () => _client.InitOrderAsync(request, cancellationToken: cancellationToken).ResponseAsync);
     }
 
     public Task<Empty> ChangeTaskAsync(int task, int time, CancellationToken cancellationToken = default)

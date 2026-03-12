@@ -25,7 +25,30 @@ public sealed record SubProcessSessionOptions
     }
 }
 
-public sealed class SubProcessSession : IAsyncDisposable
+public interface IGatewaySession
+{
+    ConnectionState State { get; }
+
+    Task ConnectAsync(CancellationToken cancellationToken = default);
+
+    Task ReconnectAsync(CancellationToken cancellationToken = default);
+
+    Task DisconnectAsync(string? reason = null);
+
+    Task<Empty> InitOrderAsync(string systemOrderJson, CancellationToken cancellationToken = default);
+
+    Task<Empty> ChangeTaskAsync(int task, int time, CancellationToken cancellationToken = default);
+
+    Task<RestartReplay> RestartAsync(CancellationToken cancellationToken = default);
+
+    Task<ToggleConsoleMSG> ToggleConsoleAsync(bool showConsole, CancellationToken cancellationToken = default);
+
+    Task<RTMessageToggle> ToggleRtMessageAsync(bool enabled, CancellationToken cancellationToken = default);
+
+    Task<GetConnectedClientsReply> GetConnectedClientsAsync(CancellationToken cancellationToken = default);
+}
+
+public sealed class SubProcessSession : IGatewaySession, IAsyncDisposable
 {
     private readonly SubProcessSessionOptions _options;
     private readonly SemaphoreSlim _lifecycleGate = new(1, 1);
@@ -127,6 +150,11 @@ public sealed class SubProcessSession : IAsyncDisposable
     public Task<Empty> ChangeTaskAsync(int task, int time, CancellationToken cancellationToken = default)
     {
         return RequireCommandClient().ChangeTaskAsync(task, time, cancellationToken);
+    }
+
+    public Task<Empty> InitOrderAsync(string systemOrderJson, CancellationToken cancellationToken = default)
+    {
+        return RequireCommandClient().InitOrderAsync(systemOrderJson, cancellationToken);
     }
 
     public Task<ReconnectReply> SendReconnectCommandAsync(CancellationToken cancellationToken = default)
