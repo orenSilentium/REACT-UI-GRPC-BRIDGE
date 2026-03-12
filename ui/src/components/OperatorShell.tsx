@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGatewayQuery } from "../app/queryClient";
 import type { OperatorRouterState } from "../app/router";
+import { HeartbeatDashboard } from "../features/telemetry/HeartbeatDashboard";
 import type { GatewayClient } from "../services/gatewayClient";
-import type {
-  HeartbeatConnectionState,
-  HeartbeatSnapshot,
-  StreamClient,
-  StreamSubscription
-} from "../services/streamClient";
+import type { StreamClient } from "../services/streamClient";
 
 interface OperatorShellProps {
   router: OperatorRouterState;
@@ -21,27 +17,8 @@ interface NotificationItem {
   message: string;
 }
 
-function formatConnectionState(value: HeartbeatConnectionState | "idle" | "connecting") {
-  switch (value) {
-    case "connected":
-      return "Connected";
-    case "stale":
-      return "Stale";
-    case "disconnected":
-      return "Disconnected";
-    case "connecting":
-      return "Connecting";
-    default:
-      return "Idle";
-  }
-}
-
 export function OperatorShell({ router, gatewayClient, streamClient }: OperatorShellProps) {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const [streamState, setStreamState] =
-    useState<HeartbeatConnectionState | "idle" | "connecting">("idle");
-  const [lastHeartbeat, setLastHeartbeat] = useState<HeartbeatSnapshot | null>(null);
-  const streamRef = useRef<StreamSubscription | null>(null);
   const notificationCounter = useRef(1);
 
   const runtime = useGatewayQuery((signal) => gatewayClient.getRuntime(signal), [gatewayClient]);
@@ -61,37 +38,6 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
     setNotifications([]);
   }, []);
 
-  const stopStream = useCallback(() => {
-    streamRef.current?.close();
-    streamRef.current = null;
-    setStreamState("idle");
-  }, []);
-
-  const startStream = useCallback(() => {
-    if (streamRef.current) {
-      return;
-    }
-
-    setStreamState("connecting");
-
-    streamRef.current = streamClient.subscribeToHeartbeat({
-      onOpen: () => {
-        setStreamState("connected");
-      },
-      onHeartbeat: (heartbeat) => {
-        setStreamState(heartbeat.connectionState ?? "connected");
-        setLastHeartbeat(heartbeat);
-      },
-      onStatus: (update) => {
-        setStreamState(update.connectionState);
-      },
-      onError: (error) => {
-        setStreamState("disconnected");
-        pushNotification("error", error.message);
-      }
-    });
-  }, [pushNotification, streamClient]);
-
   useEffect(() => {
     if (!runtime.error) {
       return;
@@ -99,15 +45,7 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
 
     pushNotification("error", runtime.error.message);
   }, [pushNotification, runtime.error]);
-
-  useEffect(
-    () => () => {
-      streamRef.current?.close();
-    },
-    []
-  );
-
-  const streamButtonLabel = streamRef.current ? "Stop heartbeat stream" : "Start heartbeat stream";
+  const isTelemetryRoute = router.currentRoute.id === "telemetry";
 
   return (
     <main style={{ fontFamily: "Segoe UI, Arial, sans-serif", margin: "1.5rem", lineHeight: 1.5 }}>
@@ -166,7 +104,7 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
         style={{
           display: "grid",
           gap: "1rem",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
           marginBottom: "1rem"
         }}
       >
@@ -192,38 +130,29 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
         </article>
 
         <article style={{ border: "1px solid #d1d5db", borderRadius: "0.4rem", padding: "0.75rem" }}>
-          <h2 style={{ marginTop: 0 }}>Heartbeat stream</h2>
-          <p>
-            Current state: <strong>{formatConnectionState(streamState)}</strong>
+          <h2 style={{ marginTop: 0 }}>{router.currentRoute.label} workspace</h2>
+          <p>{router.currentRoute.description}</p>
+          <p style={{ marginBottom: 0 }}>
+            {isTelemetryRoute
+              ? "The telemetry route consumes the shared browser-safe stream and keeps missing data visible so operators can see whether a command decision is based on current, stale, or absent runtime data."
+              : "This route stays wired to the shared gateway foundation so feature beads can add panels without replacing the shell infrastructure."}
           </p>
-          {lastHeartbeat ? (
-            <dl style={{ margin: 0 }}>
-              <dt>Task</dt>
-              <dd>{lastHeartbeat.task}</dd>
-              <dt>RPM</dt>
-              <dd>{lastHeartbeat.rpm}</dd>
-              <dt>System status</dt>
-              <dd>{lastHeartbeat.systemStatus}</dd>
-            </dl>
-          ) : (
-            <p>No heartbeat received yet.</p>
-          )}
-          <button
-            onClick={streamRef.current ? stopStream : startStream}
-            style={{ marginTop: "0.75rem" }}
-          >
-            {streamButtonLabel}
-          </button>
         </article>
       </section>
 
       <section style={{ border: "1px solid #d1d5db", borderRadius: "0.4rem", padding: "0.75rem" }}>
-        <h2 style={{ marginTop: 0 }}>{router.currentRoute.label} workspace</h2>
-        <p>{router.currentRoute.description}</p>
-        <p>
-          This route is a feature host wired to the shared gateway and stream clients. Feature beads
-          will add panels here without replacing the shell infrastructure.
-        </p>
+        {isTelemetryRoute ? (
+          <HeartbeatDashboard streamClient={streamClient} />
+        ) : (
+          <>
+            <h2 style={{ marginTop: 0 }}>{router.currentRoute.label} workspace</h2>
+            <p>{router.currentRoute.description}</p>
+            <p>
+              This route is a feature host wired to the shared gateway and stream clients. Feature
+              beads will add panels here without replacing the shell infrastructure.
+            </p>
+          </>
+        )}
       </section>
     </main>
   );
