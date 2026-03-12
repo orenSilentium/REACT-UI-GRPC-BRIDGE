@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { formatGatewayError, type ConnectionApi } from "../connection/connectionApi";
 
 type NotificationLevel = "error" | "info";

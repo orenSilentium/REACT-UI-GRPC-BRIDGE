@@ -20,7 +20,8 @@ This checklist defines the acceptance surface for bead `react-ui-gap-003`.
 - A repo-local UI host is optional for the gRPC/source-to-JSON proof, but it is required if you want the live script itself to report `uiRouteChecks` as reachable. Start it with:
 
   ```powershell
-  npm --prefix ui run dev -- --host localhost --port 5173
+  Set-Location ui
+  npm run dev -- --host localhost --port 5173
   ```
 
   Smoke-test route reachability independently with:

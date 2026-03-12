@@ -62,8 +62,9 @@ dotnet run --project src\GrpcBridge.Api\GrpcBridge.Api.csproj
 Terminal B (frontend):
 
 ```powershell
+Set-Location ui
 $env:VITE_GATEWAY_BASE_URL = "http://localhost:5067"
-npm --prefix ui run dev -- --host localhost --port 5173
+npm run dev -- --host localhost --port 5173
 ```
 
 ## 4) Runtime target selection (no restart required)

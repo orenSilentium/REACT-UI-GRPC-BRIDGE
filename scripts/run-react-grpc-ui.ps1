@@ -10,6 +10,8 @@ param(
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $apiProjectPath = Join-Path $repoRoot "src\GrpcBridge.Api\GrpcBridge.Api.csproj"
 $uiPackagePath = Join-Path $repoRoot "ui\package.json"
+$uiDirectoryPath = Join-Path $repoRoot "ui"
+$uiViteBinPath = Join-Path $uiDirectoryPath "node_modules\vite\bin\vite.js"
 $selfTestProjectPath = Join-Path $repoRoot "src\SubProcessInterface.SelfTestServer\SubProcessInterface.SelfTestServer.csproj"
 
 if (-not (Test-Path -LiteralPath $apiProjectPath -PathType Leaf)) {
@@ -24,6 +26,33 @@ $uiNodeModulesPath = Join-Path $repoRoot "ui\node_modules"
 if (-not (Test-Path -LiteralPath $uiNodeModulesPath -PathType Container)) {
     Write-Host "Installing UI dependencies (npm install)..." -ForegroundColor DarkGray
     & npm --prefix (Join-Path $repoRoot "ui") install --silent
+}
+
+if (-not (Test-Path -LiteralPath $uiViteBinPath -PathType Leaf)) {
+    throw "Unable to find Vite binary at '$uiViteBinPath'. Run npm install in ui first."
+}
+
+function Wait-ForHttpReady {
+    param(
+        [string]$Uri,
+        [int]$TimeoutSeconds = 45
+    )
+
+    $deadline = [DateTimeOffset]::UtcNow.AddSeconds($TimeoutSeconds)
+    while ([DateTimeOffset]::UtcNow -lt $deadline) {
+        try {
+            $response = Invoke-WebRequest -Uri $Uri -Method GET -UseBasicParsing -SkipHttpErrorCheck -TimeoutSec 3 -ErrorAction Stop
+            if ([int]$response.StatusCode -lt 500) {
+                return $true
+            }
+        }
+        catch {
+        }
+
+        Start-Sleep -Milliseconds 500
+    }
+
+    return $false
 }
 
 $gatewayScheme = if ($GrpcUseTls.IsPresent) { "https" } else { "http" }
@@ -66,17 +95,28 @@ Set-Location '$repoRoot'
 dotnet run --project 'src\GrpcBridge.Api\GrpcBridge.Api.csproj'
 "@
 
-$uiCommand = @"
-Set-Location '$repoRoot'
-`$env:VITE_GATEWAY_BASE_URL = '$apiAddress'
-npm --prefix ui run dev -- --host localhost --port $UiPort
-"@
-
 $apiProcess = Start-Process -FilePath "pwsh" -ArgumentList "-NoExit", "-Command", $apiCommand -PassThru
 $launchedProcesses.Add([PSCustomObject]@{ Name = "API"; PID = $apiProcess.Id; Address = $apiAddress })
 Start-Sleep -Seconds 2
-$uiProcess = Start-Process -FilePath "pwsh" -ArgumentList "-NoExit", "-Command", $uiCommand -PassThru
+
+$previousUiBaseUrl = $env:VITE_GATEWAY_BASE_URL
+try {
+    $env:VITE_GATEWAY_BASE_URL = $apiAddress
+    $uiProcess = Start-Process -FilePath "node" `
+        -ArgumentList "node_modules\vite\bin\vite.js", "--host", "localhost", "--port", "$UiPort", "--strictPort", "--logLevel", "warn" `
+        -WorkingDirectory $uiDirectoryPath `
+        -PassThru `
+        -WindowStyle Hidden
+}
+finally {
+    $env:VITE_GATEWAY_BASE_URL = $previousUiBaseUrl
+}
+
 $launchedProcesses.Add([PSCustomObject]@{ Name = "UI"; PID = $uiProcess.Id; Address = $uiAddress })
+
+if (-not (Wait-ForHttpReady -Uri "$uiAddress/connection" -TimeoutSeconds 45)) {
+    throw "UI dev server did not become reachable at $uiAddress. Check that node is installed and ui dependencies restored."
+}
 
 Write-Host ""
 Write-Host "Launched processes:" -ForegroundColor Green

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { useGatewayQuery } from "../../app/queryClient";
 import {
   formatConnectionStatusLabel,

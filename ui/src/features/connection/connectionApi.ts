@@ -86,6 +86,10 @@ function readString(value: unknown, fallback: string) {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : fallback;
 }
 
+function normalizeConnectionStatus(value: unknown) {
+  return typeof value === "string" && value.trim().length > 0 ? value.trim().toLowerCase() : "unknown";
+}
+
 export function formatGatewayError(error: unknown) {
   if (error instanceof GatewayRequestError) {
     if (isObject(error.payload)) {
@@ -122,7 +126,7 @@ export function formatGatewayError(error: unknown) {
 }
 
 export function formatConnectionStatusLabel(status: string) {
-  switch (status.toLowerCase()) {
+  switch (normalizeConnectionStatus(status)) {
     case "connected":
       return "Connected";
     case "connecting":
@@ -143,7 +147,7 @@ export function formatConnectionStatusSummary(status: ConnectionStatusResponse |
     return "Connection status has not loaded yet.";
   }
 
-  const state = status.status.toLowerCase();
+  const state = normalizeConnectionStatus(status.status);
   if (state === "connected") {
     return "Gateway session is connected and command APIs are ready.";
   }
@@ -154,6 +158,10 @@ export function formatConnectionStatusSummary(status: ConnectionStatusResponse |
 
   if (state === "faulted") {
     return status.errorMessage?.trim() || "Gateway session entered a faulted state.";
+  }
+
+  if (state === "unknown") {
+    return "Gateway session status is unavailable. Refresh status or reconnect to reload the runtime state.";
   }
 
   return "Gateway session is disconnected. Connect before running control commands.";

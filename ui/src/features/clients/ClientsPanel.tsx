@@ -1,4 +1,3 @@
-import React from "react";
 import { useGatewayQuery } from "../../app/queryClient";
 import { formatGatewayError, type ConnectionApi } from "../connection/connectionApi";
 

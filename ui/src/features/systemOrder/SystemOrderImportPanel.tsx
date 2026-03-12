@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import type { GatewayClient } from "../../services/gatewayClient";
 import { SystemOrderJsonView } from "./SystemOrderJsonView";
 import { createSystemOrderApi, type SystemOrderApi } from "./systemOrderApi";

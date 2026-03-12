@@ -1,0 +1,32 @@
+.codex-harness/
+.beads/
+
+# Build artifacts
+**/bin/
+**/obj/
+dist/
+coverage/
+ui/node_modules/
+ui/.vite/
+ui/dist/
+*.tsbuildinfo
+
+# Local environment and logs
+.env
+.env.*
+!ui/.env.example
+*.log
+*.stdout.log
+*.stderr.log
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Local scratch
+tmp-empty.txt
+validation
+AGENTS.md
+

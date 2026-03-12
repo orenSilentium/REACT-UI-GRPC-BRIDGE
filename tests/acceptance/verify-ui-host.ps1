@@ -161,10 +161,10 @@ finally {
     }
 
     # Safety net: kill any remaining listener on the UI port (catches job child processes)
-    $portConn = Get-NetTCPConnection -LocalPort $UiPort -ErrorAction SilentlyContinue
-    if ($portConn) {
-        $portPid = [int]$portConn.OwningProcess
-        if ($portPid -gt 4) {
+    $portConn = @(Get-NetTCPConnection -LocalPort $UiPort -ErrorAction SilentlyContinue)
+    if ($portConn.Count -gt 0) {
+        $portPids = @($portConn | Select-Object -ExpandProperty OwningProcess -Unique | Where-Object { $_ -gt 4 })
+        foreach ($portPid in $portPids) {
             Stop-Process -Id $portPid -Force -ErrorAction SilentlyContinue
         }
     }

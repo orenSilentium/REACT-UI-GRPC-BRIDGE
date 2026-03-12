@@ -1,0 +1,228 @@
+syntax = "proto3";
+ 
+option csharp_namespace = "SiloutMock.Services";
+
+package SubProccessInterface;
+
+// The greeting service definition.
+service SubProccessInterface {
+
+  rpc InitOrder(InitOrderMsg) returns ( Empty);
+
+  
+  rpc ChangeTask(TaskChange) returns ( Empty);
+
+  rpc Load(LoadRequest) returns (stream LoadReply);
+
+  rpc GetHeartBeat(HeartBeatRequest) returns (stream HeartBeat);
+
+  rpc Restart(RestartRequest) returns (RestartReplay);
+
+  rpc ToggleConsole(ToggleConsoleMSG) returns(ToggleConsoleMSG);
+
+  rpc ClientDisconnecting(ClientDisconnectingMSG) returns(ClientDisconnectingMSG) ;
+
+  rpc Reconnect(ReconnectRequest) returns(ReconnectReply);
+
+  rpc ToggleRT_Message(RTMessageToggle) returns (RTMessageToggle);
+
+  rpc ReadWriteOperation(ReadWriteMessage) returns (ReadWriteMessage);
+
+  rpc ReadWriteFlashOperation(FlashReadWriteMessage) returns (FlashReadWriteMessage);
+
+  rpc GetGains(Empty) returns (BytesContainer);
+
+  rpc StartRecording (Empty) returns (Empty);
+
+  rpc StopRecording (Empty) returns (stream HeartBeatWrapper);
+
+  rpc SendQbecuMessage(QbecuMessage) returns (QbecuMessage);
+
+  rpc GetConnectedClients(GetConnectedClientsRequest) returns (GetConnectedClientsReply);
+
+  rpc StreamSignals(StreamSignalsRequest) returns (stream CompactHeartBeat);
+
+}
+
+message GetConnectedClientsRequest {
+	// Empty - no parameters needed
+}
+
+message GetConnectedClientsReply {
+	repeated ConnectedClient clients = 1;
+	string masterClientId = 2;
+}
+
+message ConnectedClient {
+	string clientId = 1;
+	string clientName = 2;
+	bool isMaster = 3;
+	string ipAddress = 4;
+	int64 connectedAtUtc = 5;
+}
+
+message QbecuMessage
+{
+    int32 Header_MsgType =1;
+	int32 Header_Command =2;
+	int32 Header_Status=3;
+	bytes Payload=4;
+
+}
+message ReadWriteMessage
+{
+	int32 Instance =1;
+	int32 Offset =2;
+	int32 Size=3;
+	bytes data=4;
+}
+message FlashReadWriteMessage
+{
+	int32 Sector =1;
+	int32 Offset =2;
+	int32 Length=3;
+	bytes Data=4;
+}
+message InitOrderMsg {
+	string SystemOrderJson = 1;
+}
+message Empty {
+	string msg =1;
+}
+message ToggleConsoleMSG
+{
+	bool ShowConsole  = 1;
+}
+message ClientDisconnectingMSG{
+	bool RestartProccess = 1;
+	bool ClearHW = 2;
+}
+
+message RestartRequest{
+
+}
+message RTMessageToggle{
+	bool Enebled =1;
+}
+message ReconnectRequest{
+
+}message ReconnectReply{
+
+}
+message RestartReplay{
+
+}
+
+
+message TaskChange{
+	int32 Task =1;
+	int32 Time = 2;
+}
+
+message LoadRequest{
+	 bytes Config =1;
+	 bytes Sweep =2;
+	 bytes Filters =3;
+	 bytes Version = 4;
+	 bytes HostConfig = 5;
+	 string LoadType =6;
+}
+message LoadReply{
+	int32 Precent =1;
+	
+	string LoadType =2;
+}
+
+
+message HeartBeatRequest{
+	
+}
+message HeartBeatWrapper
+{
+		repeated HeartBeat heartBeats =1;
+		
+
+}
+message HeartBeat {
+	Signals Signals =1;
+	int32 Task =2;
+	int32 Speed =3;
+	int32 ActiveDS =4;
+	float RPM =5;
+	float Budgetlevel =6;
+	string SystemStatus =7;
+	int32 SystemStatusFlags =8;
+	double MipsUsage =9;
+	double MipsPrecntage = 10;
+	int32 DisconntectedRefsFlags =11;
+	int32 DisconntectedMonitorsFlags =12;
+	int32 DisconntectedSpeakersFlags =13;
+	int32 ReturnValueEnum =14;
+	int32 Counter=15;
+	int32 DpErrorEnum=16;
+	int32 BfftStatusEnum=17;
+	int32 CslFlagEnum=18;
+	int32 VdMuteReasonsEnum = 19;
+	int32 Cycles = 20;
+	int32 AdaptiveMuteReasonsFlags =21;
+	bool IsMipsError=22;
+	
+	// Connection status fields
+	bool IsOfflineConnected = 23;
+	int64 LastHardwareDataUtc = 24;  // Unix timestamp in seconds
+	int32 RealTimeStatus = 25;  // 0=Disconnected, 1=Stale, 2=Active
+}
+message Signals
+{
+	repeated	 Refs _refs=1;
+	repeated	 P_Errs _p_Errs=2;
+	repeated	 V_Errs _v_Errs=3;
+	repeated	 Spks _spks=4;
+}
+message Spks
+{ 
+   float Value =1;
+}
+message Refs{
+   float Value =1;
+}
+message P_Errs{
+   float Value =1;
+}
+message V_Errs{
+   float Value =1;
+}
+message StreamSignalsRequest {
+    bool enableStreaming = 1;
+}
+
+message CompactHeartBeat {
+    repeated SpksValues SpkSamples = 2;
+    repeated RefsValues RefsSamples = 3;
+    repeated P_ErrsValues PerrSamples = 4;
+    repeated V_ErrsValues VerrSamples = 5;
+}
+
+message BytesContainer
+{
+	bytes data =1;
+}
+message SpksValues
+{ 
+  repeated float Value =1;
+}
+message RefsValues
+{
+  repeated float Value =1;
+}
+message P_ErrsValues
+{
+  repeated float Value =1;
+}
+message V_ErrsValues
+{
+  repeated float Value =1;
+}
+
+
+
