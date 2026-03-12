@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node -e \"const fs=require('node:fs');['src/main.tsx','src/App.tsx'].forEach((file)=>{if(!fs.existsSync(file)){throw new Error('Missing '+file);}});console.log('React TypeScript scaffold verified.');\""
+    "test": "node -e \"const fs=require('node:fs');['src/App.tsx','src/app/router.tsx','src/app/queryClient.ts','src/components/OperatorShell.tsx','src/services/gatewayClient.ts','src/services/streamClient.ts'].forEach((file)=>{if(!fs.existsSync(file)){throw new Error('Missing '+file);}});console.log('UI shell foundation files verified.');\" --",
+    "build": "node -e \"const fs=require('node:fs');const checks=[['src/main.tsx','createRoot'],['src/App.tsx','OperatorShell'],['src/components/OperatorShell.tsx','gRPC Bridge Operator Console']];checks.forEach(([file,text])=>{const content=fs.readFileSync(file,'utf8');if(!content.includes(text)){throw new Error(file+' does not contain '+text);}});console.log('React shell scaffold verified.');\""
   },
   "dependencies": {
     "react": "^18.3.1",
