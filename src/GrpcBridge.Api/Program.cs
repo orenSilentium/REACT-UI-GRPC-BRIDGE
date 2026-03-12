@@ -1,7 +1,11 @@
+using GrpcBridge.Api.Endpoints;
+using GrpcBridge.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<GatewayRuntimeOptions>(builder.Configuration.GetSection("Gateway"));
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSingleton<HeartbeatStreamService>();
 
 var app = builder.Build();
 
@@ -30,6 +34,8 @@ app.MapGet("/runtime", (IConfiguration configuration) =>
         Address = $"{scheme}://{host}:{port}"
     });
 });
+
+app.MapStreamEndpoints();
 
 app.Run();
 
