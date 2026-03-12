@@ -1,0 +1,51 @@
+# React gRPC UI live proof checklist
+
+This checklist defines the acceptance surface for bead `react-ui-real-011`.
+
+## Prerequisites
+
+- A real `SubProccessInterface` gRPC server is reachable at the chosen host and port. The default contract target is `localhost:7179`.
+- `Info\SystemOrder.cs` is available so the proof can exercise the real source-to-JSON path.
+- .NET 7 SDK is installed so `tests\acceptance\react-grpc-ui-live.ps1` can launch `src\GrpcBridge.Api`.
+- If you want the same session to verify browser route reachability, a UI host must already be serving the React shell. The current repo documents `npm --prefix ui run dev`, but `ui\package.json` does not yet define that script, so UI hosting is an external prerequisite for now.
+
+## Automated acceptance command
+
+Run:
+
+```powershell
+pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhost -GrpcPort 7179 -SystemOrderPath Info\SystemOrder.cs
+```
+
+## What the script proves
+
+- reuses or launches `GrpcBridge.Api`
+- verifies `/runtime` reflects the requested live gRPC target
+- parses `Info\SystemOrder.cs` through `POST /api/system-order/parse`
+- validates the canonical JSON contains namespace `nEnums.SystemOrderGeneric` and type `SystemOrder`
+- connects the gateway session to the live gRPC server
+- submits `InitOrder`
+- exercises `ChangeTask`
+- exercises `ToggleConsole`
+- reads `/api/stream/heartbeat` until a real heartbeat payload arrives
+- records optional reachability checks for `/connection`, `/system-order`, and `/telemetry` when a browser host already exists
+
+The script exits non-zero on any required live-proof failure.
+
+## Manual operator-surface confirmation
+
+When a browser host is available, confirm these operator-visible checks after the script succeeds:
+
+1. Open `/connection` and verify the runtime card shows the configured target plus a connected session.
+2. Open `/system-order`, load `Info\SystemOrder.cs`, verify the canonical JSON preview, and confirm the init success message.
+3. Open `/telemetry` and verify the connection-health card plus live heartbeat/signal fields remain visible after the `InitOrder`, `ChangeTask`, and `ToggleConsole` calls.
+
+## Evidence to capture in the final run
+
+- exact script command
+- reported gateway address and API base URL
+- whether the API was launched by the script or reused
+- parse proof from the canonical JSON
+- `InitOrder`, `ChangeTask`, and `ToggleConsole` results
+- first heartbeat snapshot details
+- route reachability results or manual UI observations for `Connection`, `SystemOrder`, and `Telemetry`
