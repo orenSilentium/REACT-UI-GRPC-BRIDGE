@@ -1,0 +1,2591 @@
+{
+  "sourcePath": "C:\\Validation Test\\Info\\SystemOrder.cs",
+  "namespace": "nEnums.SystemOrderGeneric",
+  "types": [
+    {
+      "name": "SystemOrder",
+      "kind": "class",
+      "baseTypes": [
+        {
+          "name": "ObservableObject",
+          "resolution": "unresolved"
+        }
+      ],
+      "attributes": [],
+      "members": [
+        {
+          "name": "KLM",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "defaultValue": "MaxNumOfIO.MaxNumOfRefs \u002B \u0022x\u0022 \u002B MaxNumOfIO.MaxNumOfP_Errs \u002B \u0022x\u0022 \u002B MaxNumOfIO.MaxNumOfSpks",
+          "isComputed": true,
+          "accessors": [
+            "get"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Id",
+          "sourceKind": "property",
+          "type": {
+            "name": "Guid",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "Guid.NewGuid()",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "name",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "configType",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "summary": "the Hardware to connect.",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "silOutType",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "isMock",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "ampHW",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eAmp_Type",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "tier1",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eTier1Type",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "customer",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eCustomer",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "rTConnectionType",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eConnectionTypeRT",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "offlineConnectionType",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eConnectionTypeOffline",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "SatelliteProcessIP",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "defaultValue": "\u0022localhost\u0022",
+          "isComputed": false,
+          "summary": "Grpc Process IP",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "JsonIgnore",
+              "isUnresolved": false,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SatelliteProcessPort",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "42069",
+          "isComputed": false,
+          "summary": "Grpc Process Port",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "JsonIgnore",
+              "isUnresolved": false,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "maxFreqASD",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "4",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "selectedAlgo",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eAlgoType",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "summary": "EOC / Whale(Orcca) / BlockFFT",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "filterFlexability",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "summary": "decide if padding is avaiable.",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "idsRemovedFromEnd",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "summary": "Removeing IO only from the end",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "sampleFreq",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "eSampFreq",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "flashCapabilities",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "defaultValue": "false",
+          "isComputed": false,
+          "summary": "Is able to wrtie or read from flash",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "considerConnectionsWhenParsingFilters",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "isQbecuBase",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "defaultValue": "false",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "sPDIF",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "SPDIF",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.SPDIF"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "sPI",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "SPI",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.SPI"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "uART",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "UART",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.UART"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "eTH",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "ETH",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.ETH"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "carModels",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "CarModels",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.CarModels"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "generalProps",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "GeneralProps",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.GeneralProps"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "maxNumOfIO",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "MaxNumOfIO",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.MaxNumOfIO"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "summary": "Max IO For DSP , Used in Config.",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "MaxNumOfIoCarModel",
+          "sourceKind": "property",
+          "type": {
+            "name": "MaxNumOfIO",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.MaxNumOfIO"
+          },
+          "defaultValue": "CarModels.CarsModels.FirstOrDefault(x =\u003E x.Name == CarModels.CarModelSelected)?.CarModelGeneralProps ?? MaxNumOfIO",
+          "isComputed": true,
+          "accessors": [
+            "get"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "maxSiloutOrder",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "MaxSiloutOrder",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.MaxSiloutOrder"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "summary": "Max IO Silout Struct",
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "misc",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "FeaturesDto",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.FeaturesDto"
+          },
+          "defaultValue": "new FeaturesDto()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "validtionRanges",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "ParametersRanges",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "MTF_SaveDebugDatFilesVisible",
+          "sourceKind": "property",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "defaultValue": "false",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "CarModels",
+      "kind": "class",
+      "baseTypes": [
+        {
+          "name": "ObservableObject",
+          "resolution": "unresolved"
+        }
+      ],
+      "attributes": [],
+      "members": [
+        {
+          "name": "CarsModels",
+          "sourceKind": "property",
+          "type": {
+            "name": "ObservableCollection\u003CCarModel\u003E",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "CarModelSelected",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "CarModel",
+      "kind": "class",
+      "baseTypes": [
+        {
+          "name": "ObservableValidator",
+          "resolution": "unresolved"
+        }
+      ],
+      "attributes": [],
+      "members": [
+        {
+          "name": "name",
+          "sourceKind": "observableField",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "accessors": [
+            "generated:get",
+            "generated:set"
+          ],
+          "attributes": [
+            {
+              "name": "ObservableProperty",
+              "isUnresolved": true,
+              "arguments": []
+            },
+            {
+              "name": "NotifyDataErrorInfo",
+              "isUnresolved": true,
+              "arguments": []
+            },
+            {
+              "name": "CustomValidation",
+              "isUnresolved": false,
+              "arguments": [
+                "typeof(CarModel)",
+                "nameof(ValidateName)"
+              ]
+            }
+          ],
+          "isObservablePropertyField": true
+        },
+        {
+          "name": "Description",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "ToolTip",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "defaultValue": "Description \u002B $\u0022 - [{CarModelGeneralProps.MaxNumOfRefs}x{CarModelGeneralProps.MaxNumOfP_Errs}x{CarModelGeneralProps.MaxNumOfSpks}x{CarModelGeneralProps.MaxNumOfV_Errs}]\u0022",
+          "isComputed": true,
+          "accessors": [
+            "get"
+          ],
+          "attributes": [
+            {
+              "name": "JsonIgnore",
+              "isUnresolved": false,
+              "arguments": []
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "CarModelGeneralProps",
+          "sourceKind": "property",
+          "type": {
+            "name": "CarModelGeneralProps",
+            "resolution": "local",
+            "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.CarModelGeneralProps"
+          },
+          "defaultValue": "new()",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "SPDIF",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "SpdifChannel",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "8",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SpdifSampleFreq",
+          "sourceKind": "property",
+          "type": {
+            "name": "eSampFreq",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "eSampFreq.FREQ_1523",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "AnalogSampleFreq",
+          "sourceKind": "property",
+          "type": {
+            "name": "eSampFreq",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "eSampFreq.FREQ_1523",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "AnalogFromSPDIF",
+          "sourceKind": "property",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "ETH",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "RT_IP",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "summary": "Only valid when \u003Csee cref=\u0022RTConnectionType\u0022/\u003E is UDP / TCP",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Offile_IP",
+          "sourceKind": "property",
+          "type": {
+            "name": "string",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "string"
+          },
+          "isComputed": false,
+          "summary": "Only valid when \u003Csee cref=\u0022RTConnectionType\u0022/\u003E is UDP / TCP",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "RT_Port",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "summary": "Only valid when \u003Csee cref=\u0022OfflineConnectionType\u0022/\u003E is UDP / TCP",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Offline_Port",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "summary": "Only valid when \u003Csee cref=\u0022OfflineConnectionType\u0022/\u003E is UDP / TCP",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "TailSegmentSize",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "489",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SegmentSize",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "1460",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "GeneralProps",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "NumberOfMonitorsPerSeat",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "2",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Number Of Mons Per Seat\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "NumberOfSpeakersPerHeadRest",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "2",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Number Of Speakers Per HeadRest\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxMips",
+          "sourceKind": "property",
+          "type": {
+            "name": "double",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "double"
+          },
+          "defaultValue": "350",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Max Mips Value\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "ConfigSizeToErase",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "2400",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022XML Size To Erase\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022XML\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxConfigSize",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "15360",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Max Config Size\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxConfigSizeEoc",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "14000",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Max Config Size EOC\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MainCounter",
+          "sourceKind": "property",
+          "type": {
+            "name": "ushort",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "ushort"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Section Signatures\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Main Signature (Before Map)\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "ConfigCounter",
+          "sourceKind": "property",
+          "type": {
+            "name": "ushort",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "ushort"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Section Signatures\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config Signature (After Map)\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "EOLCounter",
+          "sourceKind": "property",
+          "type": {
+            "name": "ushort",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "ushort"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Section Signatures\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022EOL Signature\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SweepCounter",
+          "sourceKind": "property",
+          "type": {
+            "name": "ushort",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "ushort"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Section Signatures\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Sweep Signature\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "DPCounter",
+          "sourceKind": "property",
+          "type": {
+            "name": "ushort",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "ushort"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Section Signatures\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022DP Signature\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "XmlWriteOffest",
+          "sourceKind": "property",
+          "type": {
+            "name": "uint",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "uint"
+          },
+          "defaultValue": "0x210_000",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Wirte Offsets\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022XML\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "HostConfigOffest",
+          "sourceKind": "property",
+          "type": {
+            "name": "uint",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "uint"
+          },
+          "defaultValue": "0x5D0000",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Wirte Offsets\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Host Config\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "BFFT_AdaptiveSectionLength",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "158",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Wirte Offsets\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Number of Adaptive Params For Dummy DP\u0022"
+              ]
+            },
+            {
+              "name": "Description",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Number of int. this number *4, without the signature(int\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MapSize",
+          "sourceKind": "property",
+          "type": {
+            "name": "uint",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "uint"
+          },
+          "defaultValue": "0x5c",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config Offests\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Map Size\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "TtInControlOffest",
+          "sourceKind": "property",
+          "type": {
+            "name": "uint",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "uint"
+          },
+          "defaultValue": "8",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config Offests\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022TT In Control Offset\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "TaskOffest",
+          "sourceKind": "property",
+          "type": {
+            "name": "uint",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "uint"
+          },
+          "defaultValue": "12",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Config Offests\u0022"
+              ]
+            },
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Task Offset\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "FeaturesDto",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "TabsSelection",
+          "sourceKind": "property",
+          "type": {
+            "name": "ObservableCollection\u003CTabs\u003E",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "new ObservableCollection\u003CTabs\u003E()",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Features",
+          "sourceKind": "property",
+          "type": {
+            "name": "ObservableCollection\u003CFeature\u003E",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "new ObservableCollection\u003CFeature\u003E()",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Instance",
+          "sourceKind": "property",
+          "type": {
+            "name": "eOfflineInstace",
+            "resolution": "unresolved"
+          },
+          "defaultValue": "new eOfflineInstace()",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "Feature",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "Name",
+          "sourceKind": "property",
+          "type": {
+            "name": "eFeatures",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Enabled",
+          "sourceKind": "property",
+          "type": {
+            "name": "bool",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "bool"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "Name",
+          "sourceKind": "property",
+          "type": {
+            "name": "eTabsNames",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "Enabled",
+          "sourceKind": "property",
+          "type": {
+            "name": "eTabVisability",
+            "resolution": "unresolved"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "SPI",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "SPI_IntrvalMS",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "NumberOfSilouts",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "3",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "OfflineMsgLength",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "500",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Description",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Without Header (16)\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "OfflineMsgLengthWithHeader",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "OfflineMsgLength \u002B 16",
+          "isComputed": true,
+          "accessors": [
+            "get"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "UART",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "UartBaudRate",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "115200",
+          "isComputed": false,
+          "summary": "Supported UART Baudrates",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "MaxNumOfIO",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "MaxNumOfSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "MaxNumOfHRsSpks \u002B MaxNumOfDoorsSpks \u002B MaxNumOfSubSpks \u002B MaxNumOfCenterSpks \u002B MaxNumOfMidSpks",
+          "isComputed": true,
+          "accessors": [
+            "get"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Max Speakers\u0022"
+              ]
+            },
+            {
+              "name": "Description",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Sum of all Speakers\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfDoorsSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Door Spks\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfHRsSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022HeadRest Spks\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfSubSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Sub Spks\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfCenterSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "0",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Center Spks\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfMidSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Mid Spks\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Speakers\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfRefs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Refs\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "ICMs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "0",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022ICMs\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "NumOfSunRoofMonitorsMics",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "4",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Sun Roof Monitors Mics\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfP_Errs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Monitors\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfV_Errs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Virtual Errors\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "MaxNumOfRefsFake",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Refs Fake\u0022"
+              ]
+            },
+            {
+              "name": "Description",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Use Only for ASD\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "CarModelGeneralProps",
+      "kind": "class",
+      "baseTypes": [
+        {
+          "name": "MaxNumOfIO",
+          "resolution": "local",
+          "fullyQualifiedName": "global::nEnums.SystemOrderGeneric.MaxNumOfIO"
+        }
+      ],
+      "attributes": [],
+      "members": [
+        {
+          "name": "NumOfDPs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "8",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Numder Of DPs\u0022"
+              ]
+            },
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022GeneralProps\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "VehicleProject",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "0x17",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "DamperType",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "1",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SpringType",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "2",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SeatNumber",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "1",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "VehicleGeneration",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "3",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "TwondRowConsole",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "1",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "ActiveNoiseCancellation",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "1",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "HeadrestSpeaker",
+          "sourceKind": "property",
+          "type": {
+            "name": "byte",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "byte"
+          },
+          "defaultValue": "2",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "Category",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Draco\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        }
+      ]
+    },
+    {
+      "name": "MaxSiloutOrder",
+      "kind": "class",
+      "baseTypes": [],
+      "attributes": [],
+      "members": [
+        {
+          "name": "SilOutSizeInBytes",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "defaultValue": "43",
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "CounterOffsetFromTheEnd",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Counter end-Offset\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SignalsDownload_MaxNumOfRefs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "summary": "Accelometrs",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Refs\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SignalsDownload_MaxNumOfSpks",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Spks\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SignalsDownload_MaxNumOfP_Errs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "summary": "Monitors",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Monitors\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        },
+        {
+          "name": "SignalsDownload_MaxNumOfV_Errs",
+          "sourceKind": "property",
+          "type": {
+            "name": "int",
+            "resolution": "intrinsic",
+            "fullyQualifiedName": "int"
+          },
+          "isComputed": false,
+          "summary": "Cmic / calibrated / virtual",
+          "accessors": [
+            "get",
+            "set"
+          ],
+          "attributes": [
+            {
+              "name": "DisplayName",
+              "isUnresolved": true,
+              "arguments": [
+                "\u0022Virtual Errors\u0022"
+              ]
+            }
+          ],
+          "isObservablePropertyField": false
+        }
+      ]
+    }
+  ]
+}
