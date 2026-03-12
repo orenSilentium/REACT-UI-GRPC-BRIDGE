@@ -4,11 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node -e \"const fs=require('node:fs');['src/App.tsx','src/app/router.tsx','src/app/queryClient.ts','src/components/OperatorShell.tsx','src/services/gatewayClient.ts','src/services/streamClient.ts'].forEach((file)=>{if(!fs.existsSync(file)){throw new Error('Missing '+file);}});console.log('UI shell foundation files verified.');\" --",
-    "build": "node -e \"const fs=require('node:fs');const checks=[['src/main.tsx','createRoot'],['src/App.tsx','OperatorShell'],['src/components/OperatorShell.tsx','gRPC Bridge Operator Console']];checks.forEach(([file,text])=>{const content=fs.readFileSync(file,'utf8');if(!content.includes(text)){throw new Error(file+' does not contain '+text);}});console.log('React shell scaffold verified.');\""
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "node -e \"const fs=require('node:fs');['src/App.tsx','src/app/router.tsx','src/app/queryClient.ts','src/components/OperatorShell.tsx','src/services/gatewayClient.ts','src/services/streamClient.ts'].forEach((file)=>{if(!fs.existsSync(file)){throw new Error('Missing '+file);}});console.log('UI shell foundation files verified.');\" --"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.14"
   }
 }

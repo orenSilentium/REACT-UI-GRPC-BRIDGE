@@ -71,3 +71,34 @@ After both processes are up, open `http://localhost:5173` and verify:
 
 - `Program.cs` applies CORS from `Cors:AllowedOrigins` so the UI origin can call API and SSE endpoints.
 - `/api/stream/heartbeat` remains browser-safe SSE (`text/event-stream`) and uses gateway host/port from the same `Gateway` configuration block.
+
+## 6) UI host smoke proof (no gRPC required)
+
+A deterministic acceptance script starts the repo-local Vite dev server and proves that the three operator routes are reachable without a manual browser session. This script installs `node_modules` automatically on first run.
+
+```powershell
+pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UiPort 5173
+```
+
+The script:
+
+- Runs `npm install` inside `ui\` if `node_modules` is absent.
+- Launches the Vite dev server on the requested port.
+- Probes `/connection`, `/system-order`, and `/telemetry` — all must return HTTP 2xx.
+- Stops the dev server and reports `[PASS]` / `[FAIL]` per route.
+- Exits with code 0 on full pass, non-zero on any failure.
+
+To also validate the full startup path with the launcher (used by bead 2):
+
+```powershell
+pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UseLauncher -GrpcHost localhost -GrpcPort 7179 -ApiPort 5067 -UiPort 5173
+```
+
+## 7) UI host configuration files
+
+| File | Purpose |
+|---|---|
+| `ui\package.json` | Declares `dev` / `build` / `preview` scripts and all npm dependencies. |
+| `ui\vite.config.ts` | Vite configuration: React plugin, default host `localhost`, port `5173`, `strictPort`. |
+| `ui\index.html` | HTML entry point required by Vite; mounts the React root at `<div id="root">`. |
+| `ui\tsconfig.json` | TypeScript compiler options scoped to the `src/` directory. |
