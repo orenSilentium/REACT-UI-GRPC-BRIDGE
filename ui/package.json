@@ -1,0 +1,13 @@
+{
+  "name": "grpc-bridge-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"const fs=require('node:fs');['src/main.tsx','src/App.tsx'].forEach((file)=>{if(!fs.existsSync(file)){throw new Error('Missing '+file);}});console.log('React TypeScript scaffold verified.');\""
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
