@@ -22,18 +22,14 @@ builder.Services.AddCors(options =>
 });
 builder.Services.AddSingleton<HeartbeatStreamService>();
 builder.Services.AddSingleton<SystemOrderSourceParser>();
-builder.Services.AddSingleton<IGatewaySession>(serviceProvider =>
+builder.Services.AddSingleton<ReconfigurableGatewaySession>(serviceProvider =>
 {
     var configuration = serviceProvider.GetRequiredService<IConfiguration>();
     var gatewayRuntime = ResolveGatewayRuntimeOptions(configuration);
-
-    return new SubProcessSession(new SubProcessSessionOptions
-    {
-        Host = gatewayRuntime.Host,
-        Port = gatewayRuntime.Port,
-        UseTls = gatewayRuntime.UseTls
-    });
+    return new ReconfigurableGatewaySession(gatewayRuntime.Host, gatewayRuntime.Port, gatewayRuntime.UseTls);
 });
+builder.Services.AddSingleton<IGatewaySession>(sp => sp.GetRequiredService<ReconfigurableGatewaySession>());
+builder.Services.AddSingleton<IGatewayTargetManager>(sp => sp.GetRequiredService<ReconfigurableGatewaySession>());
 
 var app = builder.Build();
 app.UseCors(OperatorUiCorsPolicy);
@@ -56,6 +52,7 @@ app.MapGet("/runtime", (IConfiguration configuration) =>
 app.MapSystemOrderEndpoints();
 app.MapCommandEndpoints();
 app.MapStreamEndpoints();
+app.MapRuntimeEndpoints();
 
 app.Run();
 

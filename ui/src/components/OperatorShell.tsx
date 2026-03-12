@@ -4,6 +4,7 @@ import type { OperatorRouterState } from "../app/router";
 import { ClientsPanel } from "../features/clients/ClientsPanel";
 import { ConnectionPanel } from "../features/connection/ConnectionPanel";
 import { createConnectionApi } from "../features/connection/connectionApi";
+import { GatewayTargetPanel } from "../features/connection/GatewayTargetPanel";
 import { ControlPanel } from "../features/controls/ControlPanel";
 import { HeartbeatDashboard } from "../features/telemetry/HeartbeatDashboard";
 import type { GatewayClient } from "../services/gatewayClient";
@@ -152,6 +153,7 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
           <HeartbeatDashboard streamClient={streamClient} />
         ) : isConnectionRoute ? (
           <div style={{ display: "grid", gap: "0.85rem" }}>
+            <GatewayTargetPanel api={connectionApi} onNotify={pushNotification} />
             <ConnectionPanel api={connectionApi} onNotify={pushNotification} />
             <ControlPanel api={connectionApi} onNotify={pushNotification} />
             <ClientsPanel api={connectionApi} onNotify={pushNotification} />

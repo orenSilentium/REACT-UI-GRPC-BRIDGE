@@ -22,6 +22,19 @@ export interface ConnectionStatusResponse {
   connectedClientCount: number;
 }
 
+export interface GatewayTargetResponse {
+  host: string;
+  port: number;
+  useTls: boolean;
+  address: string;
+}
+
+export interface UpdateGatewayTargetRequest {
+  host: string;
+  port: number;
+  useTls: boolean;
+}
+
 export interface ConnectionApi {
   getConnectionStatus: (signal?: AbortSignal) => Promise<ConnectionStatusResponse>;
   connect: (signal?: AbortSignal) => Promise<void>;
@@ -32,6 +45,11 @@ export interface ConnectionApi {
   restart: (signal?: AbortSignal) => Promise<void>;
   toggleConsole: (request: ToggleConsoleRequest, signal?: AbortSignal) => Promise<void>;
   toggleRtMessages: (request: ToggleRtMessagesRequest, signal?: AbortSignal) => Promise<void>;
+  getGatewayTarget: (signal?: AbortSignal) => Promise<GatewayTargetResponse>;
+  updateGatewayTarget: (
+    request: UpdateGatewayTargetRequest,
+    signal?: AbortSignal
+  ) => Promise<GatewayTargetResponse>;
 }
 
 export interface ConnectionApiConfig {
@@ -141,6 +159,21 @@ export function formatConnectionStatusSummary(status: ConnectionStatusResponse |
   return "Gateway session is disconnected. Connect before running control commands.";
 }
 
+export function validateGatewayTargetPort(port: number): string | null {
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    return "Port must be an integer between 1 and 65535.";
+  }
+  return null;
+}
+
+export function formatGatewayTargetSummary(target: GatewayTargetResponse | null): string {
+  if (!target) {
+    return "Target settings have not loaded yet.";
+  }
+  const tls = target.useTls ? "TLS enabled" : "TLS disabled";
+  return `${target.address} (${tls})`;
+}
+
 class HttpConnectionApi implements ConnectionApi {
   private readonly baseUrl: string;
   private readonly gatewayClient: GatewayClient;
@@ -198,6 +231,23 @@ class HttpConnectionApi implements ConnectionApi {
 
   toggleRtMessages(request: ToggleRtMessagesRequest, signal?: AbortSignal) {
     return this.gatewayClient.toggleRtMessages(request, signal);
+  }
+
+  getGatewayTarget(signal?: AbortSignal) {
+    return requestJson<GatewayTargetResponse>({
+      url: joinUrl(this.baseUrl, "/api/runtime/target"),
+      method: "GET",
+      signal
+    });
+  }
+
+  updateGatewayTarget(request: UpdateGatewayTargetRequest, signal?: AbortSignal) {
+    return requestJson<GatewayTargetResponse>({
+      url: joinUrl(this.baseUrl, "/api/runtime/target"),
+      method: "PUT",
+      body: request,
+      signal
+    });
   }
 }
 
