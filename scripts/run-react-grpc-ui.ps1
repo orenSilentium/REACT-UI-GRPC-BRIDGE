@@ -18,6 +18,12 @@ if (-not (Test-Path -LiteralPath $uiPackagePath -PathType Leaf)) {
     throw "Unable to find UI package.json at '$uiPackagePath'."
 }
 
+$uiNodeModulesPath = Join-Path $repoRoot "ui\node_modules"
+if (-not (Test-Path -LiteralPath $uiNodeModulesPath -PathType Container)) {
+    Write-Host "Installing UI dependencies (npm install)..." -ForegroundColor DarkGray
+    & npm --prefix (Join-Path $repoRoot "ui") install --silent
+}
+
 $gatewayScheme = if ($GrpcUseTls.IsPresent) { "https" } else { "http" }
 $gatewayAddress = "{0}://{1}:{2}" -f $gatewayScheme, $GrpcHost, $GrpcPort
 $apiAddress = "http://localhost:$ApiPort"

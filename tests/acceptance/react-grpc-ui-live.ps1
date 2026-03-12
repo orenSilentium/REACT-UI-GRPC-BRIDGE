@@ -488,13 +488,17 @@ try {
     $summary.heartbeatTask = $heartbeat.task
     $summary.heartbeatStatus = $heartbeat.systemStatus
 
-    Write-Step "Checking optional UI route reachability."
+    Write-Step "Checking UI route reachability at $resolvedUiBaseUrl."
     foreach ($route in @("/connection", "/system-order", "/telemetry")) {
         $summary.uiRouteChecks += Test-UiRoute -Uri ("{0}{1}" -f $resolvedUiBaseUrl, $route)
     }
 
-    if (($summary.uiRouteChecks | Where-Object { $_.Reachable }).Count -lt 3) {
-        Write-Warning "UI routes were not fully reachable at $resolvedUiBaseUrl. The live API/SSE proof succeeded, but operator-surface route hosting still requires an external UI host."
+    $reachableUiRoutes = @($summary.uiRouteChecks | Where-Object { $_.Reachable })
+    if ($reachableUiRoutes.Count -lt 3) {
+        Write-Warning ("UI routes: {0}/3 reachable at $resolvedUiBaseUrl. Start the UI dev server with: npm --prefix ui run dev -- --host localhost --port 5173. Use verify-ui-host.ps1 to smoke-test routes independently." -f $reachableUiRoutes.Count)
+    }
+    else {
+        Write-Step "All 3 UI routes are reachable at $resolvedUiBaseUrl."
     }
 
     Write-Step "Live gateway proof completed."

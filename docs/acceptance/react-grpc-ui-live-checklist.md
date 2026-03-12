@@ -7,7 +7,23 @@ This checklist defines the acceptance surface for bead `react-ui-real-011`.
 - A real `SubProccessInterface` gRPC server is reachable at the chosen host and port. The default contract target is `localhost:7179`.
 - `Info\SystemOrder.cs` is available so the proof can exercise the real source-to-JSON path.
 - .NET 7 SDK is installed so `tests\acceptance\react-grpc-ui-live.ps1` can launch `src\GrpcBridge.Api`.
-- If you want the same session to verify browser route reachability, a UI host must already be serving the React shell. The current repo documents `npm --prefix ui run dev`, but `ui\package.json` does not yet define that script, so UI hosting is an external prerequisite for now.
+- A repo-local UI host is available. Start it with:
+
+  ```powershell
+  npm --prefix ui run dev -- --host localhost --port 5173
+  ```
+
+  Or use the integrated launcher:
+
+  ```powershell
+  pwsh -NoProfile -File scripts\run-react-grpc-ui.ps1 -GrpcHost localhost -GrpcPort 7179 -ApiPort 5067 -UiPort 5173
+  ```
+
+  Smoke-test route reachability independently with:
+
+  ```powershell
+  pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UiPort 5173
+  ```
 
 ## Automated acceptance command
 

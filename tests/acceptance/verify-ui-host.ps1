@@ -87,20 +87,33 @@ if (-not (Test-Path (Join-Path $uiDir $viteRelBin) -PathType Leaf)) {
 $summary = [ordered]@{
     uiPort         = $UiPort
     uiBaseUrl      = $baseUrl
+    launcherMode   = $UseLauncher.IsPresent
     serverStarted  = $false
     routeChecks    = @()
     allRoutesPass  = $false
 }
 
-Write-Step "Launching Vite dev server on port $UiPort..."
-$devProc = Start-Process -FilePath "node" `
-    -ArgumentList $viteRelBin, "--port", $UiPort, "--host", "localhost", "--strictPort", "--logLevel", "warn" `
-    -WorkingDirectory $uiDir `
-    -PassThru `
-    -WindowStyle Hidden
+$devProc = $null
+$devJob  = $null
 
-if ($null -eq $devProc) {
-    throw "Failed to start Vite dev server process."
+if ($UseLauncher.IsPresent) {
+    Write-Step "Starting UI via launcher path (npm run dev, same as scripts\run-react-grpc-ui.ps1)..."
+    $devJob = Start-Job -ScriptBlock {
+        param([string]$uiRoot, [int]$port, [string]$apiBase)
+        Set-Location $uiRoot
+        $env:VITE_GATEWAY_BASE_URL = $apiBase
+        npm run dev -- --host localhost --port $port 2>&1
+    } -ArgumentList $uiDir, $UiPort, ("http://localhost:{0}" -f $ApiPort)
+} else {
+    Write-Step "Launching Vite dev server on port $UiPort..."
+    $devProc = Start-Process -FilePath "node" `
+        -ArgumentList $viteRelBin, "--port", $UiPort, "--host", "localhost", "--strictPort", "--logLevel", "warn" `
+        -WorkingDirectory $uiDir `
+        -PassThru `
+        -WindowStyle Hidden
+    if ($null -eq $devProc) {
+        throw "Failed to start Vite dev server process."
+    }
 }
 
 try {
@@ -138,8 +151,21 @@ try {
     Write-Step "UI host smoke proof PASSED. Routes /connection, /system-order, /telemetry are all reachable."
 }
 finally {
-    if ($null -ne $devProc -and -not $devProc.HasExited) {
+    if ($null -ne $devJob) {
+        Stop-Job -Job $devJob -ErrorAction SilentlyContinue
+        Remove-Job -Job $devJob -Force -ErrorAction SilentlyContinue
+    }
+    elseif ($null -ne $devProc -and -not $devProc.HasExited) {
         Write-Step "Stopping Vite dev server (PID $($devProc.Id))..."
         Stop-Process -Id $devProc.Id -Force -ErrorAction SilentlyContinue
+    }
+
+    # Safety net: kill any remaining listener on the UI port (catches job child processes)
+    $portConn = Get-NetTCPConnection -LocalPort $UiPort -ErrorAction SilentlyContinue
+    if ($portConn) {
+        $portPid = [int]$portConn.OwningProcess
+        if ($portPid -gt 4) {
+            Stop-Process -Id $portPid -Force -ErrorAction SilentlyContinue
+        }
     }
 }
