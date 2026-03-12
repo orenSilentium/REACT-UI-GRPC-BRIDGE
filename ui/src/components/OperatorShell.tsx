@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGatewayQuery } from "../app/queryClient";
 import type { OperatorRouterState } from "../app/router";
+import { ClientsPanel } from "../features/clients/ClientsPanel";
+import { ConnectionPanel } from "../features/connection/ConnectionPanel";
+import { createConnectionApi } from "../features/connection/connectionApi";
+import { ControlPanel } from "../features/controls/ControlPanel";
 import { HeartbeatDashboard } from "../features/telemetry/HeartbeatDashboard";
 import type { GatewayClient } from "../services/gatewayClient";
 import type { StreamClient } from "../services/streamClient";
@@ -22,6 +26,7 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
   const notificationCounter = useRef(1);
 
   const runtime = useGatewayQuery((signal) => gatewayClient.getRuntime(signal), [gatewayClient]);
+  const connectionApi = useMemo(() => createConnectionApi({ gatewayClient }), [gatewayClient]);
 
   const pushNotification = useCallback((level: NotificationItem["level"], message: string) => {
     setNotifications((current) => [
@@ -45,7 +50,9 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
 
     pushNotification("error", runtime.error.message);
   }, [pushNotification, runtime.error]);
+
   const isTelemetryRoute = router.currentRoute.id === "telemetry";
+  const isConnectionRoute = router.currentRoute.id === "connection";
 
   return (
     <main style={{ fontFamily: "Segoe UI, Arial, sans-serif", margin: "1.5rem", lineHeight: 1.5 }}>
@@ -143,6 +150,12 @@ export function OperatorShell({ router, gatewayClient, streamClient }: OperatorS
       <section style={{ border: "1px solid #d1d5db", borderRadius: "0.4rem", padding: "0.75rem" }}>
         {isTelemetryRoute ? (
           <HeartbeatDashboard streamClient={streamClient} />
+        ) : isConnectionRoute ? (
+          <div style={{ display: "grid", gap: "0.85rem" }}>
+            <ConnectionPanel api={connectionApi} onNotify={pushNotification} />
+            <ControlPanel api={connectionApi} onNotify={pushNotification} />
+            <ClientsPanel api={connectionApi} onNotify={pushNotification} />
+          </div>
         ) : (
           <>
             <h2 style={{ marginTop: 0 }}>{router.currentRoute.label} workspace</h2>
