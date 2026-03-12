@@ -4,8 +4,10 @@ This checklist defines the acceptance surface for bead `react-ui-gap-003`.
 
 ## Prerequisites
 
-- A real `SubProccessInterface` gRPC server is reachable at the chosen host and port. The default contract target is `localhost:7179`.
-  - The repo-local self-test server can be started with:
+- A `SubProccessInterface` gRPC target is required at the chosen host and port. The default contract target is `localhost:7179`.
+  - The acceptance script auto-starts the repo-local self-test server by default when `localhost:7179` has no existing listener and `src\SubProcessInterface.SelfTestServer\SubProcessInterface.SelfTestServer.csproj` is present.
+  - To require an already-running external target instead, pass `-NoSelfTestServer`.
+  - The repo-local self-test server can be started manually with:
     ```powershell
     dotnet run --project src\SubProcessInterface.SelfTestServer\SubProcessInterface.SelfTestServer.csproj
     ```
@@ -15,7 +17,7 @@ This checklist defines the acceptance surface for bead `react-ui-gap-003`.
     ```
 - `Info\SystemOrder.cs` is available so the proof can exercise the real source-to-JSON path.
 - .NET 7 SDK is installed so `tests\acceptance\react-grpc-ui-live.ps1` can launch `src\GrpcBridge.Api`.
-- A repo-local UI host is available. Start it with:
+- A repo-local UI host is optional for the gRPC/source-to-JSON proof, but it is required if you want the live script itself to report `uiRouteChecks` as reachable. Start it with:
 
   ```powershell
   npm --prefix ui run dev -- --host localhost --port 5173
@@ -51,6 +53,8 @@ pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhos
 
 The script exits non-zero on any required live-proof failure.
 
+If no UI host is already running, the script records route failures as warnings rather than failing the gRPC proof. Use `tests\acceptance\verify-ui-host.ps1` or pre-start the UI host to capture green route evidence.
+
 ## Target selection verification
 
 The operator can override the gateway target at runtime without restarting the process:
@@ -72,10 +76,11 @@ When a browser host is available, confirm these operator-visible checks after th
 ## Evidence to capture in the final run
 
 - exact script command
+- whether the self-test server was launched by the script or reused
 - reported gateway address and API base URL
 - whether the API was launched by the script or reused
+- runtime target response showing `localhost:7179`
 - parse proof from the canonical JSON
 - `InitOrder`, `ChangeTask`, and `ToggleConsole` results
 - first heartbeat snapshot details
 - route reachability results or manual UI observations for `Connection`, `SystemOrder`, and `Telemetry`
-- `GET /api/runtime/target` response confirming localhost:7179 default
