@@ -6,6 +6,8 @@
 
 **Live gRPC proof: ENVIRONMENT-BLOCKED.** Port `localhost:7179` is not reachable. The acceptance harness was run with fresh evidence: parser verified, API launched, gRPC connect failed with `502 grpc_connect_failed`. Bead 3 must remain open until a real `SubProccessInterface` gRPC server is available.
 
+> **Re-assignment note (2026-03-12T21:48 UTC+2):** Bead 3 was returned to queue and re-assigned to Copilot-S01. Re-confirmed `localhost:7179` TCP unreachable before any further test run. No environmental change; returning to queue again. No new test run needed — the evidence from the prior assignment stands.
+
 ---
 
 ## Session evidence — Copilot-S01 (bead react-ui-gap-003, gap-closure run, 2026-03-12)
