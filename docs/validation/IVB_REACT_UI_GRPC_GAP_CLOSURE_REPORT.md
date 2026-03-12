@@ -2,160 +2,50 @@
 
 **Run ID:** `20260312-212307-react-ui-grpc-gap-closure`  
 **Issue:** `react-ui-gap-004`  
-**Validator:** `Copilot-S05` / slot `S05`
-
-## Scope
+**Validator:** `Copilot-S05` / slot `S05`  
+**Gate report:** `.codex-harness\runs\20260312-212307-react-ui-grpc-gap-closure\artifacts\react-ui-gap-004\ivb-gate-report.json`
 
 Independent validation of the repaired repo-local startup path, the repo-local `SubProcessInterface` self-test server, the runtime target-selection path, and the live source-to-JSON-to-gRPC proof.
 
-## Fresh validation performed
+## Validation Commands Executed
 
-### Static cross-check
+- Re-read and cross-checked these packet-named surfaces against the current implementation: `docs\operators\react-grpc-ui-runbook.md`, `docs\acceptance\react-grpc-ui-live-checklist.md`, `docs\acceptance\react-grpc-ui-live-evidence.md`, `docs\architecture\self-test-subprocess-server.md`, `docs\validation\IVB_REACT_UI_GRPC_EXECUTION_REPORT.md`, `scripts\run-react-grpc-ui.ps1`, `tests\acceptance\react-grpc-ui-live.ps1`, `tests\acceptance\verify-self-test-server.ps1`, `src\GrpcBridge.Api\Endpoints\RuntimeEndpoints.cs`, `src\GrpcBridge.Api\Contracts\RuntimeContracts.cs`, `src\GrpcBridge.Api\appsettings.json`, `src\GrpcBridge.Api\appsettings.Development.json`, `ui\src\features\connection\GatewayTargetPanel.tsx`, and `ui\src\features\connection\connectionApi.ts`.
+- `dotnet test src\SubProcessInterface.SelfTestServer.Tests\SubProcessInterface.SelfTestServer.Tests.csproj --verbosity minimal` -> passed (`4/4`).
+- `dotnet test src\GrpcBridge.Api\GrpcBridge.Api.csproj --verbosity minimal` -> passed (`27/27`), including `RuntimeEndpointsTests` for runtime target `GET/PUT`, host/port validation, and TLS address formatting.
+- `npm --prefix ui run test -- --run` -> passed (`UI shell foundation files verified.`).
+- `pwsh -NoProfile -File tests\acceptance\verify-self-test-server.ps1 -Host localhost -Port 7179` -> passed with `selfTestServerStartedByScript=true`, `apiStartedByScript=true`, `grpcPortReachable=true`, `gatewayConnected=true`, `connectedClientsReturned=true`, `initOrderAccepted=true`, `changeTaskAccepted=true`, `reconnectAccepted=true`, `restartAccepted=true`, `toggleConsoleAccepted=true`, `toggleRtMessagesAccepted=true`, and `heartbeatReceived=true`.
+- `pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UseLauncher -GrpcHost localhost -GrpcPort 7179 -ApiPort 5067 -UiPort 5173` -> passed with `/connection`, `/system-order`, and `/telemetry` all returning HTTP `200`.
+- `pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhost -GrpcPort 7179 -SystemOrderPath Info\SystemOrder.cs` -> passed with `grpcPortReachable=true`, `selfTestServerStartedByScript=true`, `apiStartedByScript=true`, `parserJsonVerified=true`, `gatewayConnected=true`, `initOrderAccepted=true`, `changeTaskAccepted=true`, `toggleConsoleAccepted=true`, and `heartbeatReceived=true`.
 
-Re-read and cross-checked these packet-named surfaces against the current implementation:
+## Findings
 
-- `docs\operators\react-grpc-ui-runbook.md`
-- `docs\acceptance\react-grpc-ui-live-checklist.md`
-- `docs\acceptance\react-grpc-ui-live-evidence.md`
-- `docs\architecture\self-test-subprocess-server.md`
-- `docs\validation\IVB_REACT_UI_GRPC_EXECUTION_REPORT.md`
-- `scripts\run-react-grpc-ui.ps1`
-- `tests\acceptance\react-grpc-ui-live.ps1`
-- `tests\acceptance\verify-self-test-server.ps1`
-- `src\GrpcBridge.Api\Endpoints\RuntimeEndpoints.cs`
-- `src\GrpcBridge.Api\Contracts\RuntimeContracts.cs`
-- `src\GrpcBridge.Api\appsettings.json`
-- `src\GrpcBridge.Api\appsettings.Development.json`
-- `ui\src\features\connection\GatewayTargetPanel.tsx`
-- `ui\src\features\connection\connectionApi.ts`
+- **Status:** **Pass**  
+  **Gate / area:** Repo-local startup path and launcher fidelity  
+  **Evidence:** `scripts\run-react-grpc-ui.ps1`, the operator runbook, and the live checklist all describe the same startup contract. The fresh `verify-ui-host.ps1 -UseLauncher` rerun proved the launcher path serves `/connection`, `/system-order`, and `/telemetry` with HTTP `200`.
 
-Findings from the static review:
+- **Status:** **Pass**  
+  **Gate / area:** Repo-local self-test server  
+  **Evidence:** `verify-self-test-server.ps1` passed green on a fresh rerun, proving the server boots locally, the API can connect through the real gRPC contract, command endpoints succeed, connected clients are returned, and heartbeat streaming reaches the browser-safe SSE bridge.
 
-- The launcher now auto-starts the repo-local self-test server when targeting `localhost` and supports external targets with `-NoSelfTestServer`.
-- Runtime defaults point to `localhost:7179` in both API settings files.
-- Runtime target selection is exposed through `GET/PUT /api/runtime/target` and surfaced in the UI by `GatewayTargetPanel`.
-- The live-proof checklist and evidence are aligned with the implemented acceptance behavior, including the documented non-failing route warning when the UI host is not prestarted.
+- **Status:** **Pass**  
+  **Gate / area:** Target configurability and default wiring  
+  **Evidence:** `src\GrpcBridge.Api\appsettings.json` and `appsettings.Development.json` default the gateway to `localhost:7179`; `RuntimeEndpointsTests` passed in the fresh `GrpcBridge.Api` test run; `RuntimeEndpoints.cs`, `connectionApi.ts`, and `GatewayTargetPanel.tsx` expose the `GET/PUT /api/runtime/target` override path without code edits.
 
-### Fresh command evidence
+- **Status:** **Pass**  
+  **Gate / area:** Live source-to-JSON-to-gRPC proof  
+  **Evidence:** The exact packet acceptance command passed on a fresh rerun, proving parser JSON generation, gateway connection, `InitOrder`, `ChangeTask`, `ToggleConsole`, and heartbeat capture against the repo-local self-test server.
 
-1. Self-test server tests
+- **Status:** **Pass**  
+  **Gate / area:** UI route evidence in relation to the exact live-proof command  
+  **Evidence:** The exact `react-grpc-ui-live.ps1` rerun emitted the documented `uiRouteChecks 0/3` warning because no UI host was prestarted for that specific command. This is consistent with the checklist and evidence docs, and the route requirement was independently satisfied by the green launcher-based UI host proof.
 
-   ```powershell
-   dotnet test src\SubProcessInterface.SelfTestServer.Tests\SubProcessInterface.SelfTestServer.Tests.csproj --verbosity minimal
-   ```
+## Root-Cause Analysis
 
-   Result: **PASSED** (`4/4`)
+The previously open gaps are closed. The repo now has a real repo-local self-test gRPC server, a launcher that can start the local acceptance stack, runtime defaults that target the self-test server, and a live-proof script that succeeds against a reachable local gRPC target.
 
-2. API/runtime tests
+The only warning observed on the fresh rerun was the expected UI-route warning from the exact `react-grpc-ui-live.ps1` command when the UI host is not already running. That warning is non-blocking by design and is already covered by the separate launcher-based route proof, so it does not indicate a reopened startup or live-proof defect.
 
-   ```powershell
-   dotnet test src\GrpcBridge.Api\GrpcBridge.Api.csproj --verbosity minimal
-   ```
+## Immediate Follow-Up Actions
 
-   Result: **PASSED** (`27/27`)
-
-   Relevant IVB note: this suite includes `RuntimeEndpointsTests`, which verifies the runtime target `GET/PUT` surface, host/port validation, and TLS address formatting.
-
-3. UI foundation test contract
-
-   ```powershell
-   npm --prefix ui run test -- --run
-   ```
-
-   Result: **PASSED**
-
-4. Self-test server acceptance path
-
-   ```powershell
-   pwsh -NoProfile -File tests\acceptance\verify-self-test-server.ps1 -Host localhost -Port 7179
-   ```
-
-   Result: **PASSED**
-
-   Fresh summary:
-
-   ```json
-   {
-     "selfTestServerStartedByScript": true,
-     "apiStartedByScript": true,
-     "grpcPortReachable": true,
-     "gatewayConnected": true,
-     "connectedClientsReturned": true,
-     "initOrderAccepted": true,
-     "changeTaskAccepted": true,
-     "reconnectAccepted": true,
-     "restartAccepted": true,
-     "toggleConsoleAccepted": true,
-     "toggleRtMessagesAccepted": true,
-     "heartbeatReceived": true
-   }
-   ```
-
-5. Real launcher path and UI route proof
-
-   ```powershell
-   pwsh -NoProfile -File tests\acceptance\verify-ui-host.ps1 -UseLauncher -GrpcHost localhost -GrpcPort 7179 -ApiPort 5067 -UiPort 5173
-   ```
-
-   Result: **PASSED**
-
-   Fresh summary:
-
-   ```json
-   {
-     "launcherMode": true,
-     "serverStarted": true,
-     "allRoutesPass": true,
-     "routeChecks": [
-       { "Route": "/connection", "StatusCode": 200, "Reachable": true },
-       { "Route": "/system-order", "StatusCode": 200, "Reachable": true },
-       { "Route": "/telemetry", "StatusCode": 200, "Reachable": true }
-     ]
-   }
-   ```
-
-6. Exact live proof acceptance command
-
-   ```powershell
-   pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhost -GrpcPort 7179 -SystemOrderPath Info\SystemOrder.cs
-   ```
-
-   Result: **PASSED**
-
-   Fresh summary:
-
-   ```json
-   {
-     "grpcPortReachable": true,
-     "selfTestServerStartedByScript": true,
-     "apiStartedByScript": true,
-     "parserJsonVerified": true,
-     "gatewayConnected": true,
-     "initOrderAccepted": true,
-     "changeTaskAccepted": true,
-     "toggleConsoleAccepted": true,
-     "heartbeatReceived": true,
-     "heartbeatConnection": "connected",
-     "heartbeatTask": 1,
-     "heartbeatStatus": "Console visibility set to False"
-   }
-   ```
-
-   The exact packet command emitted the documented warning that `uiRouteChecks` were `0/3` because no UI host was prestarted for that specific run. This did **not** fail the live gRPC proof, and the route requirement was independently satisfied by the green launcher-based UI host proof above.
-
-## Gate-by-gate decision
-
-| Gate | Decision | Evidence |
-|---|---|---|
-| Repo-local UI host gate | PASS | `verify-ui-host.ps1 -UseLauncher` returned HTTP 200 for `/connection`, `/system-order`, and `/telemetry` |
-| Launcher fidelity gate | PASS | `scripts\run-react-grpc-ui.ps1`, runbook, checklist, and launcher acceptance all align |
-| Self-test server gate | PASS | `verify-self-test-server.ps1` passed with all command/heartbeat flags true |
-| Target configurability gate | PASS | Runtime defaults point to `localhost:7179`; `RuntimeEndpointsTests` passed; `GatewayTargetPanel` and `connectionApi.ts` expose the override path |
-| Live-proof gate | PASS | `react-grpc-ui-live.ps1` passed with `grpcPortReachable`, `gatewayConnected`, `initOrderAccepted`, `changeTaskAccepted`, `toggleConsoleAccepted`, and `heartbeatReceived` all true |
-| Fail-closed runtime gate | PASS | No fake fallback was observed; the live proof used the repo-local self-test server and the API/runtime target path remains explicit |
-
-## Closure decision
-
-**Close bead `react-ui-gap-004` with no reopen.**
-
-I found no remaining startup-path, self-test-server, target-selection, or live-proof gap that requires reopening bead `react-ui-gap-003`, `react-ui-gap-005`, or `react-ui-gap-006`.
+1. Close `react-ui-gap-004` with no reopen.
+2. Do not reopen `react-ui-gap-003`, `react-ui-gap-005`, or `react-ui-gap-006`; the fresh validation evidence supports full closure.
