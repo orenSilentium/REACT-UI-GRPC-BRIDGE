@@ -1,6 +1,6 @@
 # React gRPC UI live proof checklist
 
-This checklist defines the acceptance surface for bead `react-ui-real-011`.
+This checklist defines the acceptance surface for bead `react-ui-gap-003`.
 
 ## Prerequisites
 
@@ -37,6 +37,7 @@ pwsh -NoProfile -File tests\acceptance\react-grpc-ui-live.ps1 -GrpcHost localhos
 
 ## What the script proves
 
+- auto-starts the repo-local self-test server at the target port when no gRPC listener is present (unless `-NoSelfTestServer` is passed)
 - reuses or launches `GrpcBridge.Api`
 - verifies `/api/runtime/target` reflects the requested live gRPC target
 - parses `Info\SystemOrder.cs` through `POST /api/system-order/parse`

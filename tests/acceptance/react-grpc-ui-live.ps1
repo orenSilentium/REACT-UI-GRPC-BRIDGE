@@ -6,7 +6,10 @@ param(
     [string]$ApiBaseUrl = "",
     [string]$UiBaseUrl = "http://localhost:5173",
     [string]$SystemOrderPath = "Info\SystemOrder.cs",
+    [string]$SelfTestServerProject = "src\SubProcessInterface.SelfTestServer\SubProcessInterface.SelfTestServer.csproj",
+    [switch]$NoSelfTestServer,
     [int]$StartupTimeoutSeconds = 45,
+    [int]$SelfTestStartupTimeoutSeconds = 30,
     [int]$HeartbeatTimeoutSeconds = 20,
     [int]$TaskValue = 1,
     [int]$TaskTime = 0
@@ -194,6 +197,47 @@ function Start-ApiProcess {
     }
 }
 
+function Start-SelfTestServerProcess {
+    param(
+        [string]$RepoRoot,
+        [string]$ProjectPath,
+        [string]$HostValue,
+        [int]$PortValue
+    )
+
+    $stdoutPath = Join-Path $env:TEMP ("react-grpc-ui-live-selftestserver-{0}.stdout.log" -f [Guid]::NewGuid().ToString("N"))
+    $stderrPath = Join-Path $env:TEMP ("react-grpc-ui-live-selftestserver-{0}.stderr.log" -f [Guid]::NewGuid().ToString("N"))
+    $previousEnvironment = @{
+        ASPNETCORE_ENVIRONMENT  = $env:ASPNETCORE_ENVIRONMENT
+        SelfTestServer__Host    = $env:SelfTestServer__Host
+        SelfTestServer__Port    = $env:SelfTestServer__Port
+    }
+
+    try {
+        $env:ASPNETCORE_ENVIRONMENT = "Development"
+        $env:SelfTestServer__Host = $HostValue
+        $env:SelfTestServer__Port = "$PortValue"
+
+        $process = Start-Process -FilePath "dotnet" `
+            -ArgumentList "run", "--project", $ProjectPath `
+            -WorkingDirectory $RepoRoot `
+            -PassThru `
+            -RedirectStandardOutput $stdoutPath `
+            -RedirectStandardError $stderrPath
+    }
+    finally {
+        $env:ASPNETCORE_ENVIRONMENT = $previousEnvironment.ASPNETCORE_ENVIRONMENT
+        $env:SelfTestServer__Host = $previousEnvironment.SelfTestServer__Host
+        $env:SelfTestServer__Port = $previousEnvironment.SelfTestServer__Port
+    }
+
+    return [pscustomobject]@{
+        Process    = $process
+        StdoutPath = $stdoutPath
+        StderrPath = $stderrPath
+    }
+}
+
 function Stop-SpawnedProcess {
     param([System.Diagnostics.Process]$Process)
 
@@ -343,7 +387,7 @@ else {
 
 $resolvedUiBaseUrl = Get-TrimmedBaseUrl -Value $UiBaseUrl
 $healthUrl = "$resolvedApiBaseUrl/health"
-$runtimeUrl = "$resolvedApiBaseUrl/runtime"
+$runtimeTargetUrl = "$resolvedApiBaseUrl/api/runtime/target"
 $heartbeatUrl = "$resolvedApiBaseUrl/api/stream/heartbeat"
 $gatewayScheme = if ($GrpcUseTls.IsPresent) { "https" } else { "http" }
 $gatewayAddress = "{0}://{1}:{2}" -f $gatewayScheme, $GrpcHost, $GrpcPort
@@ -351,31 +395,66 @@ $sourceText = Get-Content -LiteralPath $resolvedSystemOrderPath -Raw
 $relativeSystemOrderPath = ConvertTo-RepoRelativePath -RepoRoot $repoRoot -AbsolutePath $resolvedSystemOrderPath
 
 $summary = [ordered]@{
-    gatewayAddress         = $gatewayAddress
-    apiBaseUrl             = $resolvedApiBaseUrl
-    uiBaseUrl              = $resolvedUiBaseUrl
-    systemOrderPath        = $relativeSystemOrderPath
-    grpcPortReachable      = $false
-    apiStartedByScript     = $false
-    parserJsonVerified     = $false
-    gatewayConnected       = $false
-    initOrderAccepted      = $false
-    changeTaskAccepted     = $false
-    toggleConsoleAccepted  = $false
-    heartbeatReceived      = $false
-    heartbeatConnection    = $null
-    heartbeatTask          = $null
-    heartbeatStatus        = $null
-    uiRouteChecks          = @()
+    gatewayAddress                = $gatewayAddress
+    apiBaseUrl                    = $resolvedApiBaseUrl
+    uiBaseUrl                     = $resolvedUiBaseUrl
+    systemOrderPath               = $relativeSystemOrderPath
+    grpcPortReachable             = $false
+    selfTestServerStartedByScript = $false
+    apiStartedByScript            = $false
+    parserJsonVerified            = $false
+    gatewayConnected              = $false
+    initOrderAccepted             = $false
+    changeTaskAccepted            = $false
+    toggleConsoleAccepted         = $false
+    heartbeatReceived             = $false
+    heartbeatConnection           = $null
+    heartbeatTask                 = $null
+    heartbeatStatus               = $null
+    uiRouteChecks                 = @()
 }
 
 $spawnedApi = $null
+$spawnedSelfTestServer = $null
 
 try {
     $summary.grpcPortReachable = Test-TcpPort -Host $GrpcHost -Port $GrpcPort
 
     if ($summary.grpcPortReachable) {
         Write-Step "Detected a live gRPC target at $gatewayAddress."
+    }
+    elseif (-not $NoSelfTestServer.IsPresent) {
+        $resolvedSelfTestProject = Resolve-PathUnderRepo -RepoRoot $repoRoot -PathValue $SelfTestServerProject
+        if (Test-Path -LiteralPath $resolvedSelfTestProject -PathType Leaf) {
+            Write-Step "No gRPC listener at $gatewayAddress. Starting the repo-local self-test server."
+            $spawnedSelfTestServer = Start-SelfTestServerProcess `
+                -RepoRoot $repoRoot `
+                -ProjectPath $SelfTestServerProject `
+                -HostValue $GrpcHost `
+                -PortValue $GrpcPort
+
+            $summary.selfTestServerStartedByScript = $true
+
+            $deadline = [DateTimeOffset]::UtcNow.AddSeconds($SelfTestStartupTimeoutSeconds)
+            while ([DateTimeOffset]::UtcNow -lt $deadline) {
+                if (Test-TcpPort -Host $GrpcHost -Port $GrpcPort) {
+                    $summary.grpcPortReachable = $true
+                    break
+                }
+                Start-Sleep -Milliseconds 500
+            }
+
+            if (-not $summary.grpcPortReachable) {
+                $selfTestStdout = Get-LogTail -Path $spawnedSelfTestServer.StdoutPath
+                $selfTestStderr = Get-LogTail -Path $spawnedSelfTestServer.StderrPath
+                throw "Self-test server did not open port $GrpcPort within $SelfTestStartupTimeoutSeconds seconds.`nSTDOUT:`n$selfTestStdout`nSTDERR:`n$selfTestStderr"
+            }
+
+            Write-Step "Self-test server is listening at $gatewayAddress."
+        }
+        else {
+            Write-Warning "No TCP listener responded at $gatewayAddress and self-test server project '$resolvedSelfTestProject' was not found. The live proof will fail when it needs a real gRPC connection."
+        }
     }
     else {
         Write-Warning "No TCP listener responded at $gatewayAddress. The script will continue through API startup and parse validation, but the live proof will fail once it needs a real gRPC connection."
@@ -403,10 +482,10 @@ try {
     }
 
     Write-Step "Verifying runtime configuration."
-    $runtime = Invoke-ApiRequest -Uri $runtimeUrl -Method GET
+    $runtime = Invoke-ApiRequest -Uri $runtimeTargetUrl -Method GET
 
     if ($runtime.host -ne $GrpcHost -or [int]$runtime.port -ne $GrpcPort -or [bool]$runtime.useTls -ne $GrpcUseTls.IsPresent) {
-        throw "Runtime endpoint reported '$($runtime.address)' instead of the requested gateway target '$gatewayAddress'."
+        throw "Runtime target endpoint reported '$($runtime.address)' instead of the requested gateway target '$gatewayAddress'."
     }
 
     Write-Step "Parsing '$relativeSystemOrderPath' through the gateway."
@@ -511,5 +590,9 @@ catch {
 finally {
     if ($null -ne $spawnedApi) {
         Stop-SpawnedProcess -Process $spawnedApi.Process
+    }
+
+    if ($null -ne $spawnedSelfTestServer) {
+        Stop-SpawnedProcess -Process $spawnedSelfTestServer.Process
     }
 }
